@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore
+        run: dotnet restore ModbusCommunicationSuite.slnx
+
+      - name: Build (Release)
+        run: dotnet build ModbusCommunicationSuite.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test Modbus.Tests/Modbus.Tests.csproj -c Release --no-build --verbosity normal

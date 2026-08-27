@@ -1,0 +1,12 @@
+<Application x:Class="Modbus.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Modbus.App">
+    <!--
+        Startup is no longer a fixed window. App.OnStartup shows the Role Selection
+        screen first and, based on the user's choice, opens the Master or Slave working
+        window. (StartupUri is intentionally removed for this reason.)
+    -->
+    <Application.Resources>
+    </Application.Resources>
+</Application>

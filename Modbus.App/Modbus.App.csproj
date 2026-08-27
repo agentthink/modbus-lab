@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+
+    <!-- Correct DPI behavior across different monitors and Windows scaling levels -->
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+
+    <!-- Product metadata -->
+    <AssemblyName>ModbusCommunicationSuite</AssemblyName>
+    <Product>Modbus Communication Suite</Product>
+    <Description>A general-purpose Modbus TCP/RTU master (client) and slave (server) simulator with a byte-level traffic inspector, IEEE 754 data interpretation and a dynamic register memory.</Description>
+    <Authors>fratyaldiz</Authors>
+    <Company>fratyaldiz</Company>
+    <Copyright>Copyright © 2026 fratyaldiz</Copyright>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <NeutralLanguage>en</NeutralLanguage>
+    <RepositoryUrl>https://github.com/fratyaldiz/Modbus-Communication-Suite</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modbus.Communication\Modbus.Communication.csproj" />
+    <ProjectReference Include="..\Modbus.Core\Modbus.Core.csproj" />
+    <ProjectReference Include="..\Modbus.Devices\Modbus.Devices.csproj" />
+    <ProjectReference Include="..\Modbus.Protocol\Modbus.Protocol.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Helpers\" />
+    <Folder Include="Services\" />
+    <Folder Include="Views\" />
+  </ItemGroup>
+
+</Project>
